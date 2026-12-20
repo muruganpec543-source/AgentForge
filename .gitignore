@@ -1,0 +1,46 @@
+# Frontend dependencies and generated files
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/coverage/
+frontend/.vercel/
+
+# Backend virtual environments and generated files
+backend/.venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/.pytest_cache/
+backend/*.db
+backend/*.sqlite
+backend/*.sqlite3
+
+# Environment files (keep templates)
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Logs and local artifacts
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Python bytecode and tooling
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# TypeScript tooling
+*.tsbuildinfo
+frontend/next-env.d.ts
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
