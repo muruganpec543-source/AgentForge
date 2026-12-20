@@ -217,7 +217,7 @@ NEXT_PUBLIC_API_URL=http://127.0.0.1:8000/api
 ```env
 GEMINI_API_KEY=your-google-api-key
 SECRET_KEY=your-long-random-secret
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 DATABASE_URL=sqlite:///./agentforge.db
 FRONTEND_URL=http://localhost:3000
 ```

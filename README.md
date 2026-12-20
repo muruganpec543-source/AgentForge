@@ -61,7 +61,7 @@ GEMINI_API_KEY=your-google-api-key
 SECRET_KEY=your-long-random-secret
 
 # Optional overrides
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 DATABASE_URL=sqlite:///./agentforge.db
 FRONTEND_URL=http://localhost:3000
 ```
