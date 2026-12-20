@@ -89,6 +89,53 @@ The following checks completed successfully:
 - Frontend: production build and TypeScript checks passed.
 - Frontend runtime: `/login` returned HTTP 200.
 
+## Deployment
+
+The repository is prepared for:
+
+- **Backend + PostgreSQL:** Render Blueprint (`render.yaml`)
+- **Frontend:** Vercel
+
+### 1. Deploy the backend to Render
+
+1. Push the repository to GitHub.
+2. In Render, choose **New > Blueprint**.
+3. Select this repository and approve the `render.yaml` blueprint.
+4. Enter your Gemini API key when Render asks for `GEMINI_API_KEY`.
+5. Set `FRONTEND_URL` to the Vercel URL after the frontend is deployed.
+6. Confirm the service health check at:
+
+   ```text
+   https://agentforge-api.onrender.com/health
+   ```
+
+The blueprint creates a PostgreSQL database and sets `DATABASE_URL` automatically.
+
+### 2. Deploy the frontend to Vercel
+
+1. Import the GitHub repository in Vercel.
+2. Set the project root directory to `frontend`.
+3. Add this environment variable:
+
+   ```env
+   NEXT_PUBLIC_API_URL=https://agentforge-api.onrender.com/api
+   ```
+
+4. Deploy the project.
+5. Copy the generated Vercel URL.
+
+### 3. Connect the services
+
+In Render, update `FRONTEND_URL` to the Vercel URL, for example:
+
+```env
+FRONTEND_URL=https://agentforge.vercel.app
+```
+
+Redeploy the Render service after changing `FRONTEND_URL`.
+
+For a Vercel preview URL, add that exact origin to the backend CORS configuration or deploy a production domain first.
+
 ## API overview
 
 - `GET /health` - backend health check
