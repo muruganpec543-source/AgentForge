@@ -1,8 +1,3 @@
-databases:
-  - name: agentforge-db
-    databaseName: agentforge
-    plan: free
-
 services:
   - type: web
     name: agentforge-api
@@ -14,9 +9,7 @@ services:
     healthCheckPath: /health
     envVars:
       - key: DATABASE_URL
-        fromDatabase:
-          name: agentforge-db
-          property: connectionString
+        sync: false
       - key: GEMINI_API_KEY
         sync: false
       - key: SECRET_KEY
